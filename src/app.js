@@ -29,22 +29,30 @@ inputRef.addEventListener(
         listRef.innerHTML = item
       }
     if (res.length === 1) {
-        console.log(res);
-        
-        listRef.innerHTML = ""
-        const item = res.map(country => {
-            const languages = Object.value(country.languages)
-            
-            return `<li class="country">
-            <h2>${country.name.common}</h2>
-            <p>Capital: ${country.capital[0]}</p>
-            <p>Population: ${country.population}</p>
-            <h3>Languages: </h3>
-            <ul>${languages.map(()=>{})}</ul>
-            </li>`
-        }).join("")
-        listRef.innerHTML = item
-    }
+      console.log(res);
+
+      listRef.innerHTML = "";
+      const item = res.map(country => {
+      const languages = Object.values(country.languages);
+      console.log(languages);
+
+      return `<li class="country">
+      <h2>${country.name.common}</h2>
+      <p>Capital: ${country.capital[0]}</p>
+      <p>Population: ${country.population}</p>
+      <h3>Languages: </h3>
+      <ul class="languages">
+      ${languages.map((item) => {
+        return `<li class="languages-item">${item}</li>`
+      }).join("")}
+      </ul>
+      </div>
+      <img src="${country.flags.png}" alt="${country.flags.alt}">
+      </div>
+      </li>`;
+  }).join("");
+  listRef.innerHTML = item;
+}
     });
   }, 500),
 );
