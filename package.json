@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "npx parcel src/index.html",
     "build": "parcel build src/index.html --public-url /f4-hm-15/",
-    "predeploy": "npm run deploy",
+    "predeploy": "npm run build",
     "deploy": "gh-pages -d dist"
   },
   "repository": {
